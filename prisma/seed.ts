@@ -1,6 +1,7 @@
 /**
- * Copies destinations and hikes from src/content into the database. Safe to
- * repeat: rows are updated in place, so what people saved stays saved.
+ * Fills an empty database from src/content. Runs on every deployment, so it
+ * leaves alone everything the admin area can change: destinations are only added
+ * to an empty table, and an existing hike only gets new trail data.
  */
 import { PrismaPg } from "@prisma/adapter-pg";
 import { config } from "dotenv";
@@ -17,8 +18,16 @@ const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: strictSsl(url), max: 5 }),
 });
 
+function trailData<
+  T extends { name: string; summary: string; notice: unknown },
+>(data: T) {
+  const { name: _name, summary: _summary, notice: _notice, ...trail } = data;
+  return trail;
+}
+
 async function main() {
-  for (const [position, source] of destinations.entries()) {
+  const isEmpty = (await db.destination.count()) === 0;
+  for (const [position, source] of isEmpty ? destinations.entries() : []) {
     const { slug, coordinates, ...fields } = destinationSchema.parse(source);
     const data = {
       ...fields,
@@ -28,11 +37,7 @@ async function main() {
       elevation: fields.elevation ?? null,
       elevationNote: fields.elevationNote ?? null,
     };
-    await db.destination.upsert({
-      where: { slug },
-      create: { slug, ...data },
-      update: data,
-    });
+    await db.destination.create({ data: { slug, ...data } });
   }
 
   const rows = sourceHikes.map((hike, position) => {
@@ -54,7 +59,7 @@ async function main() {
         db.hike.upsert({
           where: { slug },
           create: { slug, ...data },
-          update: data,
+          update: trailData(data),
         }),
       ),
     );

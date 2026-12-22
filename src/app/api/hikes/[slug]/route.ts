@@ -7,6 +7,6 @@ export async function GET(
   const hike = await getHike((await params).slug);
   if (!hike) return Response.json({ error: "not-found" }, { status: 404 });
   return Response.json(hike, {
-    headers: { "Cache-Control": "public, max-age=0, s-maxage=3600" },
+    headers: { "Cache-Control": "public, max-age=0, s-maxage=300" },
   });
 }

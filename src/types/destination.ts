@@ -32,15 +32,25 @@ export const coordinatesSchema = z.object({
   longitude: z.number().min(NEPAL_BOUNDS.west).max(NEPAL_BOUNDS.east),
 });
 
+const webUrl = z.url({
+  protocol: /^https?$/,
+  error: "Use a full web address.",
+});
+
+/** Shipped with the site, or uploaded in the admin area. */
+const PHOTO_SRC =
+  /^(\/images\/[a-z0-9/-]+|https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/destinations\/[0-9a-f-]{36})\.webp$/;
+
 export const photoSchema = z.object({
-  src: z.string().startsWith("/images/"),
+  src: z.string().regex(PHOTO_SRC, "Add a photo."),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
   alt: z.string().min(10),
   author: z.string().min(1),
   license: z.string().min(1),
-  licenseUrl: z.url().optional(),
-  sourceUrl: z.url(),
+  licenseUrl: webUrl.optional(),
+  /** Where the original is published. Absent for photos given to us. */
+  sourceUrl: webUrl.optional(),
 });
 
 export const destinationSchema = z.object({
@@ -58,7 +68,7 @@ export const destinationSchema = z.object({
   shortDescription: z.string().min(20).max(160),
   description: z.array(z.string().min(40)).min(1),
   highlights: z.array(z.string()).min(1),
-  sources: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
+  sources: z.array(z.object({ label: z.string().min(1), url: webUrl })).min(1),
   photo: photoSchema,
 });
 

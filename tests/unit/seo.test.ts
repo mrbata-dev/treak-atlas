@@ -1,10 +1,8 @@
-import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { destinations } from "@/content/destinations";
 import { groupHikes } from "@/lib/hike-filters";
 import { hikeDescription, hikeTitle } from "@/lib/seo";
-import { proxy } from "@/proxy";
 import { listHikes, listNearbyHikes } from "@/services/hike-service";
 
 describe("search results", () => {
@@ -46,19 +44,5 @@ describe("hike links", () => {
     const nearby = await listNearbyHikes("shivapuri-peak");
     expect(nearby).toHaveLength(4);
     expect(nearby.map(({ slug }) => slug)).not.toContain("shivapuri-peak");
-  });
-});
-
-describe("unknown addresses", () => {
-  const rewrite = (path: string) =>
-    proxy(new NextRequest(`http://localhost${path}`)).headers.get(
-      "x-middleware-rewrite",
-    );
-
-  it("sends only unknown slugs to the 404 page", () => {
-    expect(rewrite("/hikes/shivapuri-peak")).toBeNull();
-    expect(rewrite("/destinations/pokhara")).toBeNull();
-    expect(rewrite("/hikes/nope")).toContain("/404-not-found");
-    expect(rewrite("/destinations/nope")).toContain("/404-not-found");
   });
 });

@@ -38,8 +38,6 @@
 ### Known limitations
 
 - A forgotten password can't be reset, and emails aren't verified.
-- `src/proxy.ts` checks addresses against `src/content`. Read them from the
-  database before Phase 4 lets admins add places, and stop the seed overwriting.
 - PostGIS is available on Neon but not used yet; no query needs it.
 
 ## Phase 3: Interactive map (started early)
@@ -62,9 +60,22 @@
   to Surya Chaur, Bethanchok to Narayanthan, Kajin Sara Lake.
 - Trails come from OpenStreetMap and are not verified by TrekAtlas.
 
+## Phase 4: Admin area (done)
+
+- [x] Add, edit, hide and delete destinations, with a map picker
+- [x] Photo uploads with required credit and licence
+- [x] Edit hike text and warnings, hide a hike
+- [x] Change log, and protection against overwriting someone else's edit
+
+### Known limitations
+
+- The home page picks (places to start, treks, route ideas) are still set in
+  `src/content/home.ts`. Hidden places drop out of them.
+- A hidden hike can still open from the map for up to five minutes.
+- Deleted places can't be restored from the website.
+
 ## Later phases
 
-- [ ] 4: Destination management, admin
 - [ ] 5: Trekking system
 - [ ] 6: Trip planner
 - [ ] 7: Guides and community

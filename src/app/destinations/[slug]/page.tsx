@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { SaveButton } from "@/components/account/save-button";
 import { DestinationCard } from "@/components/destinations/destination-card";
 import { LocatorMap } from "@/components/destinations/locator-map";
 import { PhotoCredit } from "@/components/destinations/photo-credit";
 import { JsonLd } from "@/components/seo/json-ld";
 import { absoluteUrl, breadcrumbs, pageMetadata } from "@/lib/seo";
+import { shareImage } from "@/lib/photo-store";
 import { Button } from "@/components/ui/button";
 import { categoryNouns, provinceLabels } from "@/content/taxonomy";
 import { exploreHref } from "@/lib/maps/share-url";
@@ -20,6 +20,12 @@ import {
 } from "@/services/destination-service";
 import { getHikeForDestination } from "@/services/hike-service";
 import type { Destination } from "@/types/destination";
+
+/**
+ * Finishes the page before answering, so an unknown or hidden address gets a
+ * true 404 status. Search engines need that to drop a page.
+ */
+export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
   return (await listDestinations()).map(({ slug }) => ({ slug }));
@@ -35,18 +41,8 @@ export async function generateMetadata({
     title: `${name}, Nepal: guide and map`,
     description: shortDescription,
     path: `/destinations/${slug}`,
-    image: { url: `/og/${slug}.jpg`, alt: photo.alt },
+    image: { url: shareImage(photo.src), alt: photo.alt },
   });
-}
-
-export default function DestinationPage({
-  params,
-}: PageProps<"/destinations/[slug]">) {
-  return (
-    <Suspense fallback={<div className="min-h-svh" aria-busy="true" />}>
-      <DestinationDetail params={params} />
-    </Suspense>
-  );
 }
 
 function placeSchema(destination: Destination) {
@@ -63,9 +59,9 @@ function placeSchema(destination: Destination) {
   };
 }
 
-async function DestinationDetail({
+export default async function DestinationPage({
   params,
-}: Pick<PageProps<"/destinations/[slug]">, "params">) {
+}: PageProps<"/destinations/[slug]">) {
   const destination = await getDestination((await params).slug);
   if (!destination) notFound();
   const [nearby, hike] = await Promise.all([

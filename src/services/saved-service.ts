@@ -25,12 +25,16 @@ export async function setSaved(userId: string, item: SavedItem) {
   if (kind === "hike") {
     const row = { userId, hikeSlug: slug };
     if (!saved) await db.savedHike.deleteMany({ where: row });
-    else if (!(await db.hike.count({ where: { slug } }))) return false;
+    else if (!(await db.hike.count({ where: { slug, published: true } })))
+      return false;
     else await db.savedHike.createMany({ data: row, skipDuplicates: true });
   } else {
     const row = { userId, destinationSlug: slug };
     if (!saved) await db.savedDestination.deleteMany({ where: row });
-    else if (!(await db.destination.count({ where: { slug } }))) return false;
+    else if (
+      !(await db.destination.count({ where: { slug, published: true } }))
+    )
+      return false;
     else
       await db.savedDestination.createMany({ data: row, skipDuplicates: true });
   }

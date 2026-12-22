@@ -27,6 +27,7 @@ model User {
   accounts          Account[]
   savedHikes        SavedHike[]
   savedDestinations SavedDestination[]
+  changes           ContentChange[]
 
   @@map("user")
 }
@@ -106,6 +107,9 @@ model Destination {
   highlights       String[]
   sources          Json
   photo            Json
+  /// Hidden rows stay in the database but not on the website.
+  published        Boolean            @default(true)
+  updatedAt        DateTime           @default(now()) @updatedAt
   savedBy          SavedDestination[]
 
   @@map("destination")
@@ -128,6 +132,9 @@ model Hike {
   destinationSlugs String[]
   /// Stops, places, legs, trail line and elevation: only read as a whole.
   trail            Json
+  /// Hidden rows stay in the database but not on the website.
+  published        Boolean            @default(true)
+  updatedAt        DateTime           @default(now()) @updatedAt
   savedBy          SavedHike[]
 
   @@map("hike")
@@ -155,4 +162,21 @@ model SavedDestination {
   @@id([userId, destinationSlug])
   @@index([destinationSlug])
   @@map("saved_destination")
+}
+
+/// Who changed what in the admin area. Kept if the content or person is deleted.
+model ContentChange {
+  id        Int      @id @default(autoincrement())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  kind      String
+  slug      String
+  name      String
+  fields    String[]
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId])
+  @@map("content_change")
 }

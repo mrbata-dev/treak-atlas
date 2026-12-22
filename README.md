@@ -46,7 +46,8 @@ src/types       Zod schemas and the types inferred from them
 ```
 
 - Pages call services, which read hikes and destinations from the database
-  through `src/server/content.ts`. Results are cached until the next deployment.
+  through `src/server/content.ts`. Results are cached until an admin changes
+  something or the site is deployed.
 - Cache Components is on, so request-time reads (`searchParams`, `params`) sit
   inside `<Suspense>`.
 - The home page map is a light SVG. MapLibre loads only on `/explore`.
@@ -61,9 +62,9 @@ Better Auth doesn't support it yet, so check both before upgrading.
 | `trekatlas-live` | Production only                       |
 | `trekatlas-dev`  | Local development and Vercel previews |
 
-- Every Vercel build applies new migrations, copies `src/content` into its
-  database, then builds the pages. Edit content in `src/content`, not in the
-  database: the next build overwrites it.
+- Every Vercel build applies new migrations, runs the seed, then builds the pages.
+  The seed fills an empty database and refreshes trail data. It never changes
+  text, photos or visibility, which belong to the admin area.
 - To change the schema, edit `prisma/schema.prisma`, add a migration folder, and
   run `pnpm db:migrate`.
 - Public pages are prebuilt and hold nothing personal. The header and Save button
@@ -71,6 +72,20 @@ Better Auth doesn't support it yet, so check both before upgrading.
 - Check access on the server with `requireUser` or `requireAdmin` from
   `src/server/session.ts`. Roles can't be set through the website; use
   `pnpm user:role someone@example.com admin`.
+
+## Admin area
+
+`/admin` lets admins add, edit, hide and delete destinations, and edit or hide
+hikes. Public pages, the map and the sitemap update within a few seconds. Each change is
+listed on the overview with who made it.
+
+- New places start hidden. Only hidden places can be deleted.
+- Forms are checked in `src/lib/validations/admin-content.ts`, including whether
+  the point is in the chosen province.
+- Photos go to Vercel Blob (`trekatlas-photos-live` and `trekatlas-photos-dev`).
+  They are redrawn on the server, which removes the camera's location, and get a
+  link preview image. A photo uploaded but never saved stays in the store.
+- Every action and admin page must call `requireAdmin` itself.
 
 ## Directions
 
@@ -90,7 +105,8 @@ map data is from OpenStreetMap contributors.
 
 `/explore?hike=all` lists the hikes. Text is in `src/content/hikes.ts` and stops,
 each an OpenStreetMap place, are in `src/content/hike-stops.json`. After changing a
-stop, rebuild its trail and commit the result:
+stop, rebuild its trail and commit the result. Text in this file is only used for
+new hikes; edit existing ones at `/admin/hikes`.
 
 ```bash
 node scripts/build-hikes.mjs            # hikes that have no trail yet

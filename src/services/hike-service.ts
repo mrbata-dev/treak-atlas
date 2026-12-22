@@ -13,7 +13,9 @@ export async function listHikes(): Promise<HikeSummary[]> {
 }
 
 export async function getHike(slug: string) {
-  return loadHike(slug);
+  // The cached list answers for made-up addresses without a query each.
+  const isKnown = (await loadHikes()).some((hike) => hike.slug === slug);
+  return isKnown ? loadHike(slug) : null;
 }
 
 /** The hikes whose trails are centred closest to this one. */

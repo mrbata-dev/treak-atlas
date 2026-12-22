@@ -5,8 +5,9 @@
 - Every page has its own title, description, canonical address, share image and
   structured data. New pages should use `pageMetadata` in `src/lib/seo.ts`.
 - `/sitemap.xml` lists every page, hike and destination. `/robots.txt` points to it.
-- Unknown hikes and destinations return a real 404 (`src/proxy.ts`).
-- Share images: `node scripts/build-share-images.mjs` after changing photos.
+- Unknown and hidden hikes and destinations return a real 404.
+- Photos uploaded in the admin area get a share image. For the ones in `public`,
+  run `node scripts/build-share-images.mjs` after changing them.
 
 ## Google Search Console (needs the site owner's Google account)
 

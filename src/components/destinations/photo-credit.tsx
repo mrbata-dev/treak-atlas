@@ -4,14 +4,18 @@ import type { Photo } from "@/types/destination";
 export function PhotoCredit({ photo }: { photo: Photo }) {
   return (
     <>
-      <a
-        href={photo.sourceUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="underline"
-      >
-        Photo
-      </a>{" "}
+      {photo.sourceUrl ? (
+        <a
+          href={photo.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
+          Photo
+        </a>
+      ) : (
+        "Photo"
+      )}{" "}
       by {photo.author},{" "}
       {photo.licenseUrl ? (
         <a

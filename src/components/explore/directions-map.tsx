@@ -14,24 +14,20 @@ import {
   MarkerTooltip,
   useMap,
 } from "@/components/ui/map";
+import {
+  isInBounds,
+  mapStyles,
+  nepalBounds,
+  nepalPannable,
+} from "@/lib/maps/basemap";
 import { pinName } from "@/lib/maps/share-url";
-import { NEPAL_BOUNDS, type DestinationSummary } from "@/types/destination";
+import type { DestinationSummary } from "@/types/destination";
 import type { Place, RouteOption } from "@/types/directions";
 import type { HikePlace, HikeStop, HikeSummary } from "@/types/hike";
 import { PlaceIcon } from "./hike-places";
 import { RouteArrows } from "./route-arrows";
 import { NOTABLE_GAP_KM } from "./route-results";
 
-/** OpenFreeMap: free vector tiles from OpenStreetMap, no key needed. */
-const styles = {
-  light: "https://tiles.openfreemap.org/styles/liberty",
-  dark: "https://tiles.openfreemap.org/styles/fiord",
-};
-const { west, south, east, north } = NEPAL_BOUNDS;
-const nepal: [[number, number], [number, number]] = [
-  [west, south],
-  [east, north],
-];
 const ROUTE_COLOR = "#1f7a58";
 const ALTERNATIVE_COLOR = "#8a968f";
 
@@ -82,13 +78,10 @@ export default function DirectionsMap({
 
   return (
     <Map
-      styles={styles}
-      bounds={nepal}
+      styles={mapStyles}
+      bounds={nepalBounds}
       fitBoundsOptions={{ padding: 24 }}
-      maxBounds={[
-        [west - 4, south - 3],
-        [east + 4, north + 3],
-      ]}
+      maxBounds={nepalPannable}
       attributionControl={{
         compact: true,
         customAttribution: "Routes: Valhalla",
@@ -363,12 +356,7 @@ function MapClicks({ onPick }: { onPick: (place: Focus) => void }) {
         .queryRenderedFeatures([event.point.x, event.point.y])
         .some(({ layer }) => layer.id.includes("route-option"));
       const { lng: longitude, lat: latitude } = event.lngLat;
-      const inside =
-        longitude > west &&
-        longitude < east &&
-        latitude > south &&
-        latitude < north;
-      if (hitRoute || !inside) return;
+      if (hitRoute || !isInBounds({ latitude, longitude })) return;
       onPick({ longitude, latitude, name: pinName({ latitude, longitude }) });
     };
     map.on("click", handleClick);

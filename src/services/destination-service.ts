@@ -74,12 +74,12 @@ export async function getDestination(slug: string) {
   return destinations.find((destination) => destination.slug === slug) ?? null;
 }
 
+/** In the order given, without any that are hidden or gone. */
 export async function getDestinationsBySlug(slugs: readonly string[]) {
   const destinations = await loadDestinations();
-  return slugs.map((slug) => {
+  return slugs.flatMap((slug) => {
     const match = destinations.find((destination) => destination.slug === slug);
-    if (!match) throw new Error(`Unknown destination slug: ${slug}`);
-    return toSummary(match);
+    return match ? toSummary(match) : [];
   });
 }
 

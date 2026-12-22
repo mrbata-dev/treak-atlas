@@ -79,6 +79,7 @@ export default async function HomePage() {
         })),
       ),
     ]);
+  const completeIdeas = ideas.filter(({ stops }) => stops.length > 1);
   const categories = categoryCounts.filter(({ count }) => count > 0);
   const searchIndex = buildSearchIndex({
     destinations,
@@ -116,7 +117,7 @@ export default async function HomePage() {
         title="Places to start"
         intro="A lake, a pilgrimage site, a city, a walled town and a national park. An editor’s pick to show the range."
       >
-        <StartingPlaces places={places} />
+        {places.length > 0 && <StartingPlaces places={places} />}
       </Section>
 
       <section className="bg-forest py-16 text-cream lg:py-24">
@@ -164,7 +165,7 @@ export default async function HomePage() {
         intro="Places that go well together, to get your planning started. These are illustrations, not tested itineraries: check transport, permits, season and acclimatisation before you commit."
         className="pt-0 lg:pt-0"
       >
-        <RouteIdeas ideas={ideas} />
+        <RouteIdeas ideas={completeIdeas} />
       </Section>
 
       <Section

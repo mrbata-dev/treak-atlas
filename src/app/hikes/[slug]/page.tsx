@@ -2,7 +2,6 @@ import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { SaveButton } from "@/components/account/save-button";
 import { ElevationChart } from "@/components/explore/elevation-chart";
 import { HikeLinks } from "@/components/hikes/hike-links";
@@ -29,6 +28,12 @@ import type { Hike, HikePlaceKind } from "@/types/hike";
 
 type Props = PageProps<"/hikes/[slug]">;
 
+/**
+ * Finishes the page before answering, so an unknown or hidden address gets a
+ * true 404 status. Search engines need that to drop a page.
+ */
+export const ensureStatic = "navigation";
+
 export async function generateStaticParams() {
   return (await listHikes()).map(({ slug }) => ({ slug }));
 }
@@ -42,14 +47,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/hikes/${hike.slug}`,
     image: null,
   });
-}
-
-export default function HikePage({ params }: Props) {
-  return (
-    <Suspense fallback={<div className="min-h-svh" aria-busy="true" />}>
-      <HikeArticle params={params} />
-    </Suspense>
-  );
 }
 
 function tripSchema(hike: Hike) {
@@ -80,7 +77,7 @@ function tripSchema(hike: Hike) {
   };
 }
 
-async function HikeArticle({ params }: Pick<Props, "params">) {
+export default async function HikePage({ params }: Props) {
   const hike = await getHike((await params).slug);
   if (!hike) notFound();
   const nearby = await listNearbyHikes(hike.slug);
