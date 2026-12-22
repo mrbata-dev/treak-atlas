@@ -348,7 +348,7 @@ export const destinations: Destination[] = [
     coordinates: { latitude: 29.27, longitude: 80.99 },
     elevationNote: "The park ranges from 1,400 m to 3,300 m.",
     shortDescription:
-      "A mid-mountain park in the far west, reaching across four districts.",
+      "A mid-mountain park of forest and grassland in the far west of Nepal, reaching across four districts.",
     description: [
       "Khaptad National Park was established in 1984 in the far west of Nepal. It covers 225 square kilometres across Bajhang, Bajura, Achham and Doti districts, and rises from 1,400 m to 3,300 m.",
     ],

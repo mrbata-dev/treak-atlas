@@ -8,6 +8,11 @@ import { Hero } from "@/components/home/hero";
 import { RouteIdeas } from "@/components/home/route-ideas";
 import { Section } from "@/components/home/section";
 import { StartingPlaces } from "@/components/home/starting-places";
+import { HikeLinks } from "@/components/hikes/hike-links";
+import { JsonLd } from "@/components/seo/json-ld";
+import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
+import { getHikesBySlug } from "@/services/hike-service";
 import { Button } from "@/components/ui/button";
 import provinceData from "@/content/generated/nepal-provinces.json";
 import {
@@ -26,7 +31,32 @@ import {
 } from "@/services/destination-service";
 import type { ProvinceSlug } from "@/types/destination";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+const nearKathmandu = [
+  "shivapuri-peak",
+  "champadevi",
+  "chandragiri",
+  "nagarkot-changunarayan",
+  "dhulikhel-namobuddha-panauti",
+  "nuwakot-durbar",
+];
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: siteConfig.title,
+    description: siteConfig.description,
+    path: "/",
+  }),
+  title: { absolute: siteConfig.title },
+};
+
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  inLanguage: "en",
+};
 
 const provincePaths = provinceData.provinces.map(({ slug, rings }) => ({
   slug: slug as ProvinceSlug,
@@ -34,12 +64,13 @@ const provincePaths = provinceData.provinces.map(({ slug, rings }) => ({
 }));
 
 export default async function HomePage() {
-  const [destinations, categoryCounts, places, treks, ideas] =
+  const [destinations, categoryCounts, places, treks, hikes, ideas] =
     await Promise.all([
       listDestinations(),
       getCategoryCounts(),
       getDestinationsBySlug(startingPlaces),
       getDestinationsBySlug(featuredTreks),
+      getHikesBySlug(nearKathmandu),
       Promise.all(
         routeIdeas.map(async (idea) => ({
           title: idea.title,
@@ -57,6 +88,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={siteSchema} />
       <Hero searchIndex={searchIndex} />
 
       <Section
@@ -96,7 +128,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Section title="Explore by what you love">
+      <Section
+        title="Hikes near Kathmandu"
+        intro="Day walks you can start from the capital, each with its trail, stops and climb."
+      >
+        <HikeLinks hikes={hikes} />
+        <Button asChild size="lg" className="mt-8">
+          <Link href="/hikes">See all hiking routes</Link>
+        </Button>
+      </Section>
+
+      <Section title="Explore by what you love" className="pt-0 lg:pt-0">
         <ul className="grid sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
           {categories.map(({ slug, label, count }) => (
             <li key={slug} className="border-t">

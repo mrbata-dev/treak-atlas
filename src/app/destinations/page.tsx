@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DestinationCard } from "@/components/destinations/destination-card";
@@ -7,18 +8,24 @@ import { Button } from "@/components/ui/button";
 import { destinationFiltersSchema } from "@/lib/validations/destination-filters";
 import { listDestinations } from "@/services/destination-service";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Destinations in Nepal",
   description:
     "Browse lakes, trekking areas, national parks, cities and cultural sites across Nepal's seven provinces.",
-  alternates: { canonical: "/destinations" },
-};
+  path: "/destinations",
+});
 
 export default function DestinationsPage({
   searchParams,
 }: PageProps<"/destinations">) {
   return (
     <div className="shell py-12 lg:py-16">
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Destinations", path: "/destinations" },
+        ])}
+      />
       <h1 className="font-display text-5xl leading-none font-semibold tracking-[-0.02em] lg:text-6xl">
         Destinations
       </h1>

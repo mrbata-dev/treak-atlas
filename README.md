@@ -88,3 +88,7 @@ Coordinates and elevations cite Wikidata and Wikipedia. Province boundaries are
 from the Survey Department of Nepal via geoBoundaries (CC BY 3.0 IGO).
 Photographs are from Wikimedia Commons, credited in `src/content/photos.ts` and
 at `/sources`. Keep the credit when you change a photo.
+
+## SEO
+
+See [docs/seo.md](docs/seo.md) for how it works, Google Search Console setup and backlinks.

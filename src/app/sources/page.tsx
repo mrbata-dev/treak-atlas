@@ -1,20 +1,27 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PhotoCredit } from "@/components/destinations/photo-credit";
 import { heroPhoto } from "@/content/photos";
 import { listPhotoCredits } from "@/services/destination-service";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Sources and photo credits",
   description:
     "Where TrekAtlas gets its coordinates, elevations, boundaries and photographs.",
-  alternates: { canonical: "/sources" },
-};
+  path: "/sources",
+});
 
 export default async function SourcesPage() {
   const credits = await listPhotoCredits();
   return (
     <div className="shell py-12 lg:py-16">
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Sources", path: "/sources" },
+        ])}
+      />
       <h1 className="max-w-[18ch] font-display text-5xl leading-none font-semibold tracking-[-0.02em] lg:text-6xl">
         Sources and photo credits
       </h1>

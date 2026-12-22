@@ -42,3 +42,27 @@ export function otherDistricts(hikes: HikeSummary[]) {
     .filter((district) => !main.includes(district))
     .sort((a, b) => a.localeCompare(b));
 }
+
+/** Sections for the index: nearby districts first, then trekking regions. */
+export function groupHikes(hikes: HikeSummary[]) {
+  const main: readonly string[] = mainDistricts;
+  const groups = new Map<string, HikeSummary[]>(
+    main.map((district) => [district, []]),
+  );
+  for (const hike of hikes) {
+    const [first] = hike.districts;
+    const nearby =
+      hike.region === "Kathmandu Valley"
+        ? hike.districts.find((district) => main.includes(district))
+        : undefined;
+    const title = main.includes(first) ? first : (nearby ?? hike.region);
+    groups.set(title, [...(groups.get(title) ?? []), hike]);
+  }
+  return [...groups]
+    .filter(([, matches]) => matches.length > 0)
+    .map(([title, matches]) => ({
+      id: title.toLowerCase().replaceAll(" ", "-"),
+      title,
+      hikes: matches,
+    }));
+}

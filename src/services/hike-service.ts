@@ -2,6 +2,7 @@ import trails from "@/content/generated/hikes.json";
 import surroundings from "@/content/generated/hike-places.json";
 import stops from "@/content/hike-stops.json";
 import { hikeDetails } from "@/content/hikes";
+import { straightLineKm } from "@/lib/maps/geo";
 import { buildHike, type HikeSurroundings } from "@/lib/maps/hikes";
 import type { Hike, HikeSummary } from "@/types/hike";
 
@@ -40,6 +41,27 @@ export async function listHikes(): Promise<HikeSummary[]> {
 
 export async function getHike(slug: string): Promise<Hike | null> {
   return hikes.find((hike) => hike.slug === slug) ?? null;
+}
+
+/** The hikes whose trails are centred closest to this one. */
+export async function listNearbyHikes(slug: string, limit = 4) {
+  const origin = hikes.find((hike) => hike.slug === slug);
+  if (!origin) return [];
+  const point = ([longitude, latitude]: [number, number]) => ({
+    longitude,
+    latitude,
+  });
+  const distance = (hike: Hike) =>
+    straightLineKm(point(origin.pin), point(hike.pin));
+  return hikes
+    .filter((hike) => hike !== origin)
+    .sort((a, b) => distance(a) - distance(b))
+    .slice(0, limit)
+    .map(toSummary);
+}
+
+export async function getHikesBySlug(slugs: readonly string[]) {
+  return hikes.filter(({ slug }) => slugs.includes(slug)).map(toSummary);
 }
 
 export async function getHikeForDestination(slug: string) {

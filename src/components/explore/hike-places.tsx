@@ -8,15 +8,16 @@ import {
   TreePine,
   type LucideIcon,
 } from "lucide-react";
+import { hikePlaceLabels } from "@/content/taxonomy";
 import { formatRouteDistance } from "@/lib/format";
 import type { HikePlace, HikePlaceKind } from "@/types/hike";
 
-const kinds: { kind: HikePlaceKind; label: string; Icon: LucideIcon }[] = [
-  { kind: "view", label: "Viewpoints, peaks and passes", Icon: Binoculars },
-  { kind: "nature", label: "Lakes, waterfalls and parks", Icon: TreePine },
-  { kind: "temple", label: "Temples and monasteries", Icon: Flower2 },
-  { kind: "heritage", label: "Heritage and sights", Icon: Landmark },
-  { kind: "stay", label: "Camps and huts", Icon: Tent },
+const kinds: { kind: HikePlaceKind; Icon: LucideIcon }[] = [
+  { kind: "view", Icon: Binoculars },
+  { kind: "nature", Icon: TreePine },
+  { kind: "temple", Icon: Flower2 },
+  { kind: "heritage", Icon: Landmark },
+  { kind: "stay", Icon: Tent },
 ];
 
 export function PlaceIcon(props: { kind: HikePlaceKind; className?: string }) {
@@ -38,14 +39,14 @@ export function HikePlaces(props: {
       <p className="px-4 pt-0.5 text-sm text-muted-foreground">
         Within a short walk of the trail, in walking order.
       </p>
-      {kinds.map(({ kind, label, Icon }) => {
+      {kinds.map(({ kind, Icon }) => {
         const matches = places.filter((place) => place.kind === kind);
         if (matches.length === 0) return null;
         return (
           <div key={kind} className="pt-4">
             <h4 className="flex items-center gap-2 px-4 text-sm font-medium">
               <Icon className="size-4 text-primary" aria-hidden />
-              {label}
+              {hikePlaceLabels[kind]}
             </h4>
             <ul className="mt-1">
               {matches.map((place) => (

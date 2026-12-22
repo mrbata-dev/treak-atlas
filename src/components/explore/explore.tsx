@@ -122,7 +122,6 @@ export function Explore({
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] lg:h-[calc(100svh-4rem)] lg:grid-cols-[24rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)]">
       <section aria-label="Plan a route" className="border-b p-4 lg:border-r">
-        <h1 className="sr-only">Map and directions</h1>
         <div
           role="group"
           aria-label="Way of travelling"

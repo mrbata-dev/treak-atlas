@@ -61,3 +61,11 @@
 - [ ] 6: Trip planner
 - [ ] 7: Guides and community
 - [ ] 8: Quality and deployment
+
+## SEO
+
+- [x] A page for every hike, plus `/hikes`
+- [x] Titles, descriptions, canonicals, share images, structured data, sitemap
+- [x] Real 404 status for unknown hikes and destinations
+- [ ] Verify Google Search Console and submit the sitemap (site owner)
+- [ ] Backlinks (see `docs/seo.md`)

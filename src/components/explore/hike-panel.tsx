@@ -1,18 +1,18 @@
 "use client";
 
 import { ArrowLeft, Navigation, TriangleAlert } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   formatDuration,
   formatElevation,
   formatRouteDistance,
 } from "@/lib/format";
+import { hikeWarnings } from "@/lib/hike-warnings";
 import type { Hike, HikePlace, HikeStop } from "@/types/hike";
 import { CopyLink } from "./copy-link";
 import { ElevationChart } from "./elevation-chart";
 import { HikePlaces } from "./hike-places";
-
-const ALTITUDE_RISK_M = 2500;
 
 export function HikeDetails(props: {
   hike: Hike;
@@ -41,14 +41,19 @@ export function HikeDetails(props: {
           {hike.districts.length === 1 ? "District" : "Districts"}:{" "}
           {hike.districts.join(", ")}
         </p>
-        <Button className="mt-4" onClick={() => onDirections(start)}>
-          <Navigation aria-hidden />
-          Directions to the start
-        </Button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button onClick={() => onDirections(start)}>
+            <Navigation aria-hidden />
+            Directions to the start
+          </Button>
+          <Button asChild variant="outline" className="shadow-none">
+            <Link href={`/hikes/${hike.slug}`}>Route page</Link>
+          </Button>
+        </div>
       </div>
 
       <ul className="space-y-2 border-b bg-highlight/15 px-4 py-3 text-sm">
-        {getWarnings(hike).map((warning) => (
+        {hikeWarnings(hike).map((warning) => (
           <li key={warning} className="flex gap-2.5">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
             <span>{warning}</span>
@@ -104,17 +109,6 @@ export function HikeDetails(props: {
       </div>
     </div>
   );
-}
-
-function getWarnings(hike: Hike) {
-  return [
-    hike.notice,
-    hike.alpine &&
-      "Part of this trail is mapped as alpine hiking, with steep or exposed ground. Snow can close the pass.",
-    hike.highest >= ALTITUDE_RISK_M &&
-      "This route goes above 2,500 m, where altitude sickness is a real risk. Plan days to acclimatise.",
-    "Walking time leaves out rest and nights. Trail conditions aren’t checked, and permits may apply.",
-  ].filter((warning): warning is string => Boolean(warning));
 }
 
 export function HikeError(props: { onRetry: () => void }) {

@@ -6,8 +6,9 @@ import { Suspense } from "react";
 import { DestinationCard } from "@/components/destinations/destination-card";
 import { LocatorMap } from "@/components/destinations/locator-map";
 import { PhotoCredit } from "@/components/destinations/photo-credit";
+import { JsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl, breadcrumbs, pageMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
 import { categoryNouns, provinceLabels } from "@/content/taxonomy";
 import { exploreHref } from "@/lib/maps/share-url";
 import { formatDistance, formatElevation } from "@/lib/format";
@@ -29,24 +30,12 @@ export async function generateMetadata({
   const destination = await getDestination((await params).slug);
   if (!destination) return { title: "Destination not found" };
   const { name, shortDescription, slug, photo } = destination;
-  return {
-    title: name,
+  return pageMetadata({
+    title: `${name}, Nepal: guide and map`,
     description: shortDescription,
-    alternates: { canonical: `/destinations/${slug}` },
-    openGraph: {
-      title: name,
-      description: shortDescription,
-      url: `/destinations/${slug}`,
-      images: [
-        {
-          url: photo.src,
-          width: photo.width,
-          height: photo.height,
-          alt: photo.alt,
-        },
-      ],
-    },
-  };
+    path: `/destinations/${slug}`,
+    image: { url: `/og/${slug}.jpg`, alt: photo.alt },
+  });
 }
 
 export default function DestinationPage({
@@ -59,18 +48,18 @@ export default function DestinationPage({
   );
 }
 
-function structuredData(destination: Destination) {
+function placeSchema(destination: Destination) {
   const { name, slug, shortDescription, coordinates, elevation, photo } =
     destination;
-  return JSON.stringify({
+  return {
     "@context": "https://schema.org",
     "@type": "TouristDestination",
     name,
     description: shortDescription,
-    url: `${siteConfig.url}/destinations/${slug}`,
-    image: `${siteConfig.url}${photo.src}`,
+    url: absoluteUrl(`/destinations/${slug}`),
+    image: absoluteUrl(photo.src),
     geo: { "@type": "GeoCoordinates", ...coordinates, elevation },
-  }).replaceAll("<", "\\u003c");
+  };
 }
 
 async function DestinationDetail({
@@ -87,9 +76,15 @@ async function DestinationDetail({
 
   return (
     <article>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: structuredData(destination) }}
+      <JsonLd
+        data={[
+          placeSchema(destination),
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Destinations", path: "/destinations" },
+            { name, path: `/destinations/${destination.slug}` },
+          ]),
+        ]}
       />
       <div className="shell pt-8 lg:pt-10">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
@@ -196,7 +191,7 @@ async function DestinationDetail({
               variant="outline"
               className="mt-2 h-auto min-h-11 w-full py-2.5 whitespace-normal shadow-none"
             >
-              <Link href={exploreHref({ hike: hike.slug })}>
+              <Link href={`/hikes/${hike.slug}`}>
                 Hiking route: {hike.name}
               </Link>
             </Button>

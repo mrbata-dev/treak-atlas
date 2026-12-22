@@ -3,7 +3,9 @@ import { Eczar, Geist } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeScript } from "@/components/layout/theme-script";
+import { env } from "@/config/env";
 import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -14,15 +16,23 @@ const eczar = Eczar({
   subsets: ["latin", "devanagari"],
 });
 
+const defaults = pageMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+});
+
 export const metadata: Metadata = {
+  // Shared cards for any page that sets none of its own.
+  openGraph: defaults.openGraph,
+  twitter: defaults.twitter,
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name}: ${siteConfig.tagline}`,
+    default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  openGraph: { siteName: siteConfig.name, type: "website", locale: "en_US" },
-  twitter: { card: "summary_large_image" },
+  verification: { google: env.GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport: Viewport = {

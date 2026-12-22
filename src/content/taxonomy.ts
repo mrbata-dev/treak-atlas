@@ -1,4 +1,13 @@
 import type { CategorySlug, ProvinceSlug } from "@/types/destination";
+import type { HikePlaceKind } from "@/types/hike";
+
+export const hikePlaceLabels: Record<HikePlaceKind, string> = {
+  view: "Viewpoints, peaks and passes",
+  nature: "Lakes, waterfalls and parks",
+  temple: "Temples and monasteries",
+  heritage: "Heritage and sights",
+  stay: "Camps and huts",
+};
 
 export const categoryLabels: Record<CategorySlug, string> = {
   trekking: "Trekking",
