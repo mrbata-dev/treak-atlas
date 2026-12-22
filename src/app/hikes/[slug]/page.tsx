@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { SaveButton } from "@/components/account/save-button";
 import { ElevationChart } from "@/components/explore/elevation-chart";
 import { HikeLinks } from "@/components/hikes/hike-links";
 import { TrailSketch } from "@/components/hikes/trail-sketch";
@@ -152,6 +153,7 @@ async function HikeArticle({ params }: Pick<Props, "params">) {
                 Directions to the start
               </Link>
             </Button>
+            <SaveButton kind="hike" slug={hike.slug} />
           </div>
           <h2 className="mt-8 text-base font-semibold">Before you go</h2>
           <ul className="mt-3 space-y-3 text-sm">

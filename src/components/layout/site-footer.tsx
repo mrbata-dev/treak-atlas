@@ -30,6 +30,10 @@ export function SiteFooter() {
           <Link href="/sources" className={linkClass}>
             Sources and photo credits
           </Link>
+          <br />
+          <Link href="/privacy" className={linkClass}>
+            Privacy
+          </Link>
           <p className="mt-2 text-sm text-cream/80">
             Province boundaries: Survey Department of Nepal via geoBoundaries,
             CC BY 3.0 IGO, simplified.

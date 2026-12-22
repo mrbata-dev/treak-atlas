@@ -1,57 +1,31 @@
-import trails from "@/content/generated/hikes.json";
-import surroundings from "@/content/generated/hike-places.json";
-import stops from "@/content/hike-stops.json";
-import { hikeDetails } from "@/content/hikes";
 import { straightLineKm } from "@/lib/maps/geo";
-import { buildHike, type HikeSurroundings } from "@/lib/maps/hikes";
-import type { Hike, HikeSummary } from "@/types/hike";
+import { loadHike, loadHikes, type HikeListing } from "@/server/content";
+import type { HikeSummary } from "@/types/hike";
 
-/** Read access to hikes. Async so a database can replace the content files. */
+/** Read access to hikes. */
 
-const nearby = surroundings as unknown as Record<string, HikeSurroundings>;
-
-const hikes: Hike[] = hikeDetails.map((details) => {
-  const places = stops.find(({ slug }) => slug === details.slug);
-  const trail = trails.find(({ slug }) => slug === details.slug);
-  const around = nearby[details.slug];
-  if (!places || !trail || !around)
-    throw new Error(`No trail data for ${details.slug}`);
-  return buildHike(details, places, trail, around);
-});
-
-function toSummary(hike: Hike): HikeSummary {
-  return {
-    slug: hike.slug,
-    name: hike.name,
-    region: hike.region,
-    districts: hike.districts,
-    summary: hike.summary,
-    notice: hike.notice,
-    alpine: hike.alpine,
-    distanceKm: hike.distanceKm,
-    walkingMinutes: hike.walkingMinutes,
-    highest: hike.highest,
-    pin: hike.pin,
-  };
+function toSummary({ destinationSlugs: _, ...hike }: HikeListing): HikeSummary {
+  return hike;
 }
 
 export async function listHikes(): Promise<HikeSummary[]> {
-  return hikes.map(toSummary);
+  return (await loadHikes()).map(toSummary);
 }
 
-export async function getHike(slug: string): Promise<Hike | null> {
-  return hikes.find((hike) => hike.slug === slug) ?? null;
+export async function getHike(slug: string) {
+  return loadHike(slug);
 }
 
 /** The hikes whose trails are centred closest to this one. */
 export async function listNearbyHikes(slug: string, limit = 4) {
+  const hikes = await loadHikes();
   const origin = hikes.find((hike) => hike.slug === slug);
   if (!origin) return [];
   const point = ([longitude, latitude]: [number, number]) => ({
     longitude,
     latitude,
   });
-  const distance = (hike: Hike) =>
+  const distance = (hike: HikeSummary) =>
     straightLineKm(point(origin.pin), point(hike.pin));
   return hikes
     .filter((hike) => hike !== origin)
@@ -61,12 +35,12 @@ export async function listNearbyHikes(slug: string, limit = 4) {
 }
 
 export async function getHikesBySlug(slugs: readonly string[]) {
-  return hikes.filter(({ slug }) => slugs.includes(slug)).map(toSummary);
+  return (await listHikes()).filter(({ slug }) => slugs.includes(slug));
 }
 
 export async function getHikeForDestination(slug: string) {
-  const match = hikeDetails.find(({ destinations }) =>
-    (destinations as readonly string[]).includes(slug),
+  const match = (await loadHikes()).find(({ destinationSlugs }) =>
+    destinationSlugs.includes(slug),
   );
   return match ? { slug: match.slug, name: match.name } : null;
 }

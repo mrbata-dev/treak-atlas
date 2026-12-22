@@ -19,20 +19,28 @@
 
 - "Plan Your Trip" leads to route ideas until the planner ships in Phase 6.
 - "Before you go" links to official bodies until guides ship in Phase 7.
-- Unknown destination slugs show the 404 page with `noindex`, but the HTTP
-  status is 200 because the response is already streaming. Fix with a slug
-  check in Proxy once the database exists.
 - Destination text is written from the cited sources and still needs review by
   someone with local knowledge.
 - On phones, some map pins sit closer than the 24 px touch guideline. The place
   names below the map are the full-size alternative.
 - No browser tests are committed yet. Playwright arrives in Phase 8.
 
-## Phase 2: Database and authentication (next)
+## Phase 2: Database and authentication (done)
 
-- [ ] PostgreSQL and Prisma schema, migrations, repeatable seed
-- [ ] Better Auth: email and password, Google when configured
-- [ ] Protected routes, roles and permissions
+- [x] PostgreSQL on Neon, Prisma schema, migration, repeatable seed
+- [x] Better Auth: email and password, change password, delete account
+- [x] Protected pages, user and admin roles
+- [x] Saved hikes and destinations (brought forward from Phase 4)
+- [x] Privacy page
+- [ ] Password reset and email verification (needs an email service)
+- [ ] Google sign-in (needs Google keys)
+
+### Known limitations
+
+- A forgotten password can't be reset, and emails aren't verified.
+- `src/proxy.ts` checks addresses against `src/content`. Read them from the
+  database before Phase 4 lets admins add places, and stop the seed overwriting.
+- PostGIS is available on Neon but not used yet; no query needs it.
 
 ## Phase 3: Interactive map (started early)
 
@@ -56,7 +64,7 @@
 
 ## Later phases
 
-- [ ] 4: Destination management, favourites, admin
+- [ ] 4: Destination management, admin
 - [ ] 5: Trekking system
 - [ ] 6: Trip planner
 - [ ] 7: Guides and community

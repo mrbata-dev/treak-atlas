@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  user
+  admin
+}
+
+// Accounts. Field names are the ones Better Auth expects.
+
+model User {
+  id                String             @id
+  name              String
+  email             String             @unique
+  emailVerified     Boolean            @default(false)
+  image             String?
+  role              Role               @default(user)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  sessions          Session[]
+  accounts          Account[]
+  savedHikes        SavedHike[]
+  savedDestinations SavedDestination[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limit")
+}
+
+// Content. The slug is the public address, so it is also the key.
+
+model Destination {
+  slug             String             @id
+  position         Int
+  name             String
+  nameNe           String?
+  category         String
+  province         String
+  districts        String[]
+  latitude         Float
+  longitude        Float
+  elevation        Float?
+  elevationNote    String?
+  shortDescription String
+  description      String[]
+  highlights       String[]
+  sources          Json
+  photo            Json
+  savedBy          SavedDestination[]
+
+  @@map("destination")
+}
+
+model Hike {
+  slug             String      @id
+  position         Int
+  name             String
+  region           String
+  districts        String[]
+  summary          String
+  notice           String?
+  alpine           Boolean
+  distanceKm       Float
+  walkingMinutes   Float
+  highest          Float
+  pinLongitude     Float
+  pinLatitude      Float
+  destinationSlugs String[]
+  /// Stops, places, legs, trail line and elevation: only read as a whole.
+  trail            Json
+  savedBy          SavedHike[]
+
+  @@map("hike")
+}
+
+model SavedHike {
+  userId    String
+  hikeSlug  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hike      Hike     @relation(fields: [hikeSlug], references: [slug], onDelete: Cascade, onUpdate: Cascade)
+
+  @@id([userId, hikeSlug])
+  @@index([hikeSlug])
+  @@map("saved_hike")
+}
+
+model SavedDestination {
+  userId          String
+  destinationSlug String
+  createdAt       DateTime    @default(now())
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  destination     Destination @relation(fields: [destinationSlug], references: [slug], onDelete: Cascade, onUpdate: Cascade)
+
+  @@id([userId, destinationSlug])
+  @@index([destinationSlug])
+  @@map("saved_destination")
+}

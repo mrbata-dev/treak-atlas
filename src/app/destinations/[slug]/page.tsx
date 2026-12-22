@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { SaveButton } from "@/components/account/save-button";
 import { DestinationCard } from "@/components/destinations/destination-card";
 import { LocatorMap } from "@/components/destinations/locator-map";
 import { PhotoCredit } from "@/components/destinations/photo-credit";
@@ -196,6 +197,9 @@ async function DestinationDetail({
               </Link>
             </Button>
           )}
+          <div className="mt-2">
+            <SaveButton kind="destination" slug={destination.slug} />
+          </div>
           <dl className="mt-6 divide-y border-y text-sm">
             <Fact label="Category">{categoryNouns[destination.category]}</Fact>
             <Fact label="Province">{provinceLabels[destination.province]}</Fact>

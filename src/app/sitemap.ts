@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/hikes",
     "/explore",
     "/sources",
+    "/privacy",
     ...hikes.map(({ slug }) => `/hikes/${slug}`),
     ...destinations.map(({ slug }) => `/destinations/${slug}`),
   ].map((path) => ({ url: new URL(path, siteConfig.url).href }));

@@ -1,7 +1,7 @@
-import { destinations } from "@/content/destinations";
 import { categoryLabels, provinceLabels } from "@/content/taxonomy";
 import { straightLineKm } from "@/lib/maps/geo";
 import { normalizeText } from "@/lib/search";
+import { loadDestinations } from "@/server/content";
 import type { DestinationFilters } from "@/lib/validations/destination-filters";
 import {
   categorySlugs,
@@ -9,10 +9,7 @@ import {
   type DestinationSummary,
 } from "@/types/destination";
 
-/**
- * Read access to destinations. Phase 2 replaces the content module with Prisma
- * behind these same signatures, which is why every function is already async.
- */
+/** Read access to destinations. */
 
 function toSummary(destination: Destination): DestinationSummary {
   const { src, alt, width, height } = destination.photo;
@@ -57,7 +54,7 @@ export async function listDestinations(
   filters: Partial<DestinationFilters> = {},
 ): Promise<DestinationSummary[]> {
   const { q, category, province, sort = "name" } = filters;
-  return destinations
+  return (await loadDestinations())
     .filter(
       (destination) =>
         (!category || destination.category === category) &&
@@ -73,10 +70,12 @@ export async function listDestinations(
 }
 
 export async function getDestination(slug: string) {
+  const destinations = await loadDestinations();
   return destinations.find((destination) => destination.slug === slug) ?? null;
 }
 
 export async function getDestinationsBySlug(slugs: readonly string[]) {
+  const destinations = await loadDestinations();
   return slugs.map((slug) => {
     const match = destinations.find((destination) => destination.slug === slug);
     if (!match) throw new Error(`Unknown destination slug: ${slug}`);
@@ -87,7 +86,7 @@ export async function getDestinationsBySlug(slugs: readonly string[]) {
 export async function getNearbyDestinations(slug: string, limit = 3) {
   const origin = await getDestination(slug);
   if (!origin) return [];
-  return destinations
+  return (await loadDestinations())
     .filter((destination) => destination.slug !== slug)
     .map((destination) => ({
       destination: toSummary(destination),
@@ -98,6 +97,7 @@ export async function getNearbyDestinations(slug: string, limit = 3) {
 }
 
 export async function getCategoryCounts() {
+  const destinations = await loadDestinations();
   return categorySlugs.map((slug) => ({
     slug,
     label: categoryLabels[slug],
@@ -106,5 +106,6 @@ export async function getCategoryCounts() {
 }
 
 export async function listPhotoCredits() {
+  const destinations = await loadDestinations();
   return destinations.map(({ slug, name, photo }) => ({ slug, name, photo }));
 }

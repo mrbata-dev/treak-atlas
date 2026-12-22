@@ -11,7 +11,8 @@ Needs Node.js 22 or later and pnpm 11.
 
 ```bash
 pnpm install
-cp .env.example .env.local
+cp .env.example .env.local   # then fill in the database and secret
+pnpm db:migrate && pnpm db:seed
 pnpm dev
 ```
 
@@ -37,16 +38,39 @@ the sitemap will point at localhost.
 src/app         routes, metadata, sitemap
 src/components  ui (shadcn), layout, and one folder per feature
 src/services    all data access and business rules
-src/content     sourced data, later the database seed
+src/server      database client, cached content, sign-in, sessions
+src/content     sourced data that seeds the database
+prisma          schema, migrations and seed
 src/lib         pure helpers: search, map projection, validation
 src/types       Zod schemas and the types inferred from them
 ```
 
-- Pages call services and never import destination data directly. Phase 2 swaps
-  the content module for Prisma behind the same function signatures.
+- Pages call services, which read hikes and destinations from the database
+  through `src/server/content.ts`. Results are cached until the next deployment.
 - Cache Components is on, so request-time reads (`searchParams`, `params`) sit
   inside `<Suspense>`.
 - The home page map is a light SVG. MapLibre loads only on `/explore`.
+
+## Database and accounts
+
+PostgreSQL on Neon, with Prisma 7 and Better Auth. Prisma 8 is a pre-release and
+Better Auth doesn't support it yet, so check both before upgrading.
+
+| Database         | Used by                               |
+| ---------------- | ------------------------------------- |
+| `trekatlas-live` | Production only                       |
+| `trekatlas-dev`  | Local development and Vercel previews |
+
+- Every Vercel build applies new migrations, copies `src/content` into its
+  database, then builds the pages. Edit content in `src/content`, not in the
+  database: the next build overwrites it.
+- To change the schema, edit `prisma/schema.prisma`, add a migration folder, and
+  run `pnpm db:migrate`.
+- Public pages are prebuilt and hold nothing personal. The header and Save button
+  load the visitor's state afterwards.
+- Check access on the server with `requireUser` or `requireAdmin` from
+  `src/server/session.ts`. Roles can't be set through the website; use
+  `pnpm user:role someone@example.com admin`.
 
 ## Directions
 

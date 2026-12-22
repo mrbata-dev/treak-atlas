@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountLink } from "@/components/account/account-link";
 import { mainNav } from "@/config/site";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
@@ -24,6 +25,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-1">
+          <AccountLink />
           <ThemeToggle />
           <MobileNav />
         </div>
