@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { Explore } from "@/components/explore/explore";
+import { listHikes } from "@/services/hike-service";
+import { listDestinations } from "@/services/destination-service";
+
+export const metadata: Metadata = {
+  title: "Map and directions",
+  description:
+    "Follow hiking routes and get driving, walking and cycling directions across Nepal, with distance, time, elevation and step-by-step instructions.",
+  alternates: { canonical: "/explore" },
+};
+
+export default async function ExplorePage() {
+  const [destinations, hikes] = await Promise.all([
+    listDestinations(),
+    listHikes(),
+  ]);
+  return (
+    <Suspense
+      fallback={
+        <div className="h-[calc(100svh-4rem)] bg-muted" aria-busy="true" />
+      }
+    >
+      <Explore destinations={destinations} hikes={hikes} />
+    </Suspense>
+  );
+}

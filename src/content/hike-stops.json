@@ -1,0 +1,1714 @@
+[
+  {
+    "slug": "everest-base-camp",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Lukla",
+        "position": [27.68897, 86.73067],
+        "osm": "node/303021945"
+      },
+      {
+        "name": "Phakding",
+        "position": [27.74013, 86.71269],
+        "osm": "node/354739912"
+      },
+      {
+        "name": "Namche Bazaar",
+        "position": [27.80417, 86.7098],
+        "osm": "node/274016404"
+      },
+      {
+        "name": "Tengboche",
+        "position": [27.83581, 86.76461],
+        "osm": "node/274018195"
+      },
+      {
+        "name": "Dingboche",
+        "position": [27.89352, 86.83094],
+        "osm": "node/3221495327"
+      },
+      {
+        "name": "Lobuche",
+        "position": [27.94809, 86.8101],
+        "osm": "node/736957340"
+      },
+      {
+        "name": "Gorak Shep",
+        "position": [27.98068, 86.82893],
+        "osm": "node/564117338"
+      },
+      {
+        "name": "Everest Base Camp",
+        "position": [27.99966, 86.84879],
+        "osm": "node/5225912921"
+      }
+    ]
+  },
+  {
+    "slug": "gokyo-lakes",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Lukla",
+        "position": [27.68897, 86.73067],
+        "osm": "node/303021945"
+      },
+      {
+        "name": "Phakding",
+        "position": [27.74013, 86.71269],
+        "osm": "node/354739912"
+      },
+      {
+        "name": "Namche Bazaar",
+        "position": [27.80417, 86.7098],
+        "osm": "node/274016404"
+      },
+      {
+        "name": "Dole",
+        "position": [27.86662, 86.73088],
+        "osm": "node/564107620"
+      },
+      {
+        "name": "Machhermo",
+        "position": [27.90288, 86.7156],
+        "osm": "node/11847275665"
+      },
+      {
+        "name": "Gokyo",
+        "position": [27.95409, 86.69459],
+        "osm": "node/419103128"
+      },
+      {
+        "name": "Gokyo Ri",
+        "position": [27.96154, 86.68313],
+        "osm": "node/425189343"
+      }
+    ]
+  },
+  {
+    "slug": "annapurna-base-camp",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Ghandruk",
+        "position": [28.37686, 83.80779],
+        "osm": "node/388572114"
+      },
+      {
+        "name": "Chhomrong",
+        "position": [28.41849, 83.81828],
+        "osm": "node/293722508"
+      },
+      {
+        "name": "Bamboo",
+        "position": [28.45702, 83.85693],
+        "osm": "node/293722511"
+      },
+      {
+        "name": "Himalaya",
+        "position": [28.48477, 83.88866],
+        "osm": "node/293725459"
+      },
+      {
+        "name": "Machhapuchhre Base Camp",
+        "position": [28.52651, 83.90756],
+        "osm": "way/620058338"
+      },
+      {
+        "name": "Annapurna Base Camp",
+        "position": [28.53072, 83.87778],
+        "osm": "way/620058337"
+      }
+    ]
+  },
+  {
+    "slug": "ghorepani-poon-hill",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Nayapul",
+        "position": [28.29814, 83.76791],
+        "osm": "node/293719256"
+      },
+      {
+        "name": "Ulleri",
+        "position": [28.35673, 83.73538],
+        "osm": "node/973821285"
+      },
+      {
+        "name": "Ghorepani",
+        "position": [28.40249, 83.69993],
+        "osm": "node/293843716"
+      },
+      {
+        "name": "Poon Hill",
+        "position": [28.40004, 83.68954],
+        "osm": "node/316997699"
+      },
+      {
+        "name": "Ghorepani",
+        "position": [28.40249, 83.69993],
+        "osm": "node/293843716"
+      },
+      {
+        "name": "Tadapani",
+        "position": [28.39652, 83.76527],
+        "osm": "node/293843940"
+      },
+      {
+        "name": "Ghandruk",
+        "position": [28.37686, 83.80779],
+        "osm": "node/388572114"
+      }
+    ]
+  },
+  {
+    "slug": "mardi-himal",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Kande",
+        "position": [28.29265, 83.8233],
+        "osm": "node/6976485209"
+      },
+      {
+        "name": "Australian Camp",
+        "position": [28.30446, 83.82829],
+        "osm": "node/1366597402"
+      },
+      {
+        "name": "Forest Camp",
+        "position": [28.38355, 83.84321],
+        "osm": "node/1747929780"
+      },
+      {
+        "name": "Low Camp",
+        "position": [28.40316, 83.85704],
+        "osm": "node/1679345112"
+      },
+      {
+        "name": "High Camp",
+        "position": [28.43349, 83.86776],
+        "osm": "node/1747989125"
+      },
+      {
+        "name": "Mardi Himal Base Camp",
+        "position": [28.45999, 83.89503],
+        "osm": "node/3208805743"
+      }
+    ]
+  },
+  {
+    "slug": "annapurna-circuit",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Dharapani",
+        "position": [28.519, 84.35838],
+        "osm": "node/295044655"
+      },
+      {
+        "name": "Chame",
+        "position": [28.55073, 84.24235],
+        "osm": "node/295052442"
+      },
+      {
+        "name": "Upper Pisang",
+        "position": [28.61636, 84.15303],
+        "osm": "node/295052429"
+      },
+      {
+        "name": "Manang",
+        "position": [28.66611, 84.02312],
+        "osm": "node/293620183"
+      },
+      {
+        "name": "Yak Kharka",
+        "position": [28.72272, 83.9738],
+        "osm": "node/1349070014"
+      },
+      {
+        "name": "Thorong Phedi",
+        "position": [28.77678, 83.97264],
+        "osm": "node/340496350"
+      },
+      {
+        "name": "Thorong La",
+        "position": [28.79353, 83.93876],
+        "osm": "node/1345507422"
+      },
+      {
+        "name": "Muktinath",
+        "position": [28.81692, 83.87145],
+        "osm": "node/1431996477"
+      }
+    ]
+  },
+  {
+    "slug": "langtang-valley",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Syabrubesi",
+        "position": [28.16457, 85.34274],
+        "osm": "node/14127413536"
+      },
+      {
+        "name": "Lama Hotel",
+        "position": [28.16143, 85.43027],
+        "osm": "node/9640975459"
+      },
+      {
+        "name": "Langtang",
+        "position": [28.21576, 85.50898],
+        "osm": "node/976471702"
+      },
+      {
+        "name": "Kyanjin Gompa",
+        "position": [28.21239, 85.56659],
+        "osm": "node/3421443519"
+      }
+    ]
+  },
+  {
+    "slug": "gosaikunda",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Dhunche",
+        "position": [28.11279, 85.29606],
+        "osm": "node/10315965426"
+      },
+      {
+        "name": "Chandanbari",
+        "position": [28.11087, 85.34016],
+        "osm": "node/601594281"
+      },
+      {
+        "name": "Laurebina",
+        "position": [28.0924, 85.37984],
+        "osm": "node/601521341"
+      },
+      {
+        "name": "Gosaikunda",
+        "position": [28.08254, 85.4138],
+        "osm": "way/24719058"
+      }
+    ]
+  },
+  {
+    "slug": "manaslu-circuit",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Machhakhola",
+        "position": [28.22931, 84.87377],
+        "osm": "node/1078765777"
+      },
+      {
+        "name": "Jagat",
+        "position": [28.35141, 84.89586],
+        "osm": "node/1078765998"
+      },
+      {
+        "name": "Deng",
+        "position": [28.47941, 84.86726],
+        "osm": "node/11741258994"
+      },
+      {
+        "name": "Namrung",
+        "position": [28.54506, 84.76788],
+        "osm": "node/11741261311"
+      },
+      {
+        "name": "Samagaon",
+        "position": [28.58467, 84.64404],
+        "osm": "node/1078765424"
+      },
+      {
+        "name": "Samdo",
+        "position": [28.65087, 84.63414],
+        "osm": "node/1834249142"
+      },
+      {
+        "name": "Larkya La",
+        "position": [28.66392, 84.52031],
+        "osm": "node/1046602455"
+      },
+      {
+        "name": "Bimthang",
+        "position": [28.63384, 84.47129],
+        "osm": "node/1046599081"
+      },
+      {
+        "name": "Dharapani",
+        "position": [28.519, 84.35838],
+        "osm": "node/295044655"
+      }
+    ]
+  },
+  {
+    "slug": "shivapuri-peak",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Budhanilkantha",
+        "position": [27.77813, 85.36234],
+        "osm": "way/85552443"
+      },
+      {
+        "name": "Shivapuri Peak",
+        "position": [27.81225, 85.38436],
+        "osm": "node/2662582253"
+      }
+    ]
+  },
+  {
+    "slug": "sundarijal-chisapani",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Sundarijal",
+        "position": [27.75801, 85.41919],
+        "osm": "node/1341029550"
+      },
+      {
+        "name": "Mulkharka",
+        "position": [27.77767, 85.4327],
+        "osm": "node/2019307131"
+      },
+      {
+        "name": "Chisapani",
+        "position": [27.82555, 85.44839],
+        "osm": "node/1341029341"
+      }
+    ]
+  },
+  {
+    "slug": "nagi-gompa-shivapuri",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Budhanilkantha",
+        "position": [27.77813, 85.36234],
+        "osm": "way/85552443"
+      },
+      {
+        "name": "Nagi Gompa",
+        "position": [27.7833, 85.38168],
+        "osm": "way/206938169"
+      },
+      {
+        "name": "Bagdwar",
+        "position": [27.81086, 85.39078],
+        "osm": "node/8307928519"
+      },
+      {
+        "name": "Shivapuri Peak",
+        "position": [27.81225, 85.38436],
+        "osm": "node/2662582253"
+      }
+    ]
+  },
+  {
+    "slug": "shivapuri-chisapani",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Shivapuri Peak",
+        "position": [27.81225, 85.38436],
+        "osm": "node/2662582253"
+      },
+      {
+        "name": "Chisapani",
+        "position": [27.82555, 85.44839],
+        "osm": "node/1341029341"
+      }
+    ]
+  },
+  {
+    "slug": "jamacho-nagarjun",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Balaju Park",
+        "position": [27.73363, 85.30082],
+        "osm": "way/208532790"
+      },
+      {
+        "name": "Jamacho",
+        "position": [27.74515, 85.26709],
+        "osm": "node/5554703308"
+      }
+    ]
+  },
+  {
+    "slug": "champadevi",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Taudaha",
+        "position": [27.65001, 85.28038],
+        "osm": "node/945656943"
+      },
+      {
+        "name": "Champadevi",
+        "position": [27.64601, 85.25407],
+        "osm": "node/5554697988"
+      },
+      {
+        "name": "Pharping",
+        "position": [27.61164, 85.26701],
+        "osm": "node/336935191"
+      }
+    ]
+  },
+  {
+    "slug": "chandragiri",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Thankot",
+        "position": [27.69029, 85.21558],
+        "osm": "node/3496148177"
+      },
+      {
+        "name": "Chandragiri Hill",
+        "position": [27.66602, 85.20543],
+        "osm": "node/6333301847"
+      }
+    ]
+  },
+  {
+    "slug": "matatirtha-chandragiri-chitlang",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Matatirtha",
+        "position": [27.67494, 85.23699],
+        "osm": "node/7709963858"
+      },
+      {
+        "name": "Chandragiri Hill",
+        "position": [27.66602, 85.20543],
+        "osm": "node/6333301847"
+      },
+      {
+        "name": "Chitlang",
+        "position": [27.65328, 85.17404],
+        "osm": "node/3213940261"
+      }
+    ]
+  },
+  {
+    "slug": "tokha-surya-chaur",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Tokha",
+        "position": [27.74557, 85.32643],
+        "osm": "node/3496148179"
+      },
+      {
+        "name": "Jhor Mahankal",
+        "position": [27.79506, 85.33032],
+        "osm": "node/3496148176"
+      },
+      {
+        "name": "Gurje Bhanjyang",
+        "position": [27.81355, 85.31559],
+        "osm": "node/4115481689"
+      },
+      {
+        "name": "Surya Chaur",
+        "position": [27.82321, 85.31057],
+        "osm": "node/4213646591"
+      }
+    ]
+  },
+  {
+    "slug": "swayambhu-ichangu",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Swayambhunath",
+        "position": [27.71493, 85.29039],
+        "osm": "way/201223707"
+      },
+      {
+        "name": "Ichangu Narayan",
+        "position": [27.72701, 85.28561],
+        "osm": "node/2374689270"
+      }
+    ]
+  },
+  {
+    "slug": "kirtipur-chobhar-taudaha",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Kirtipur",
+        "position": [27.67666, 85.27824],
+        "osm": "node/3347570023"
+      },
+      {
+        "name": "Chobhar",
+        "position": [27.66604, 85.29127],
+        "osm": "node/2069377368"
+      },
+      {
+        "name": "Chobhar Gorge",
+        "position": [27.65921, 85.29383],
+        "osm": "node/14185069556"
+      },
+      {
+        "name": "Taudaha",
+        "position": [27.65001, 85.28038],
+        "osm": "node/945656943"
+      }
+    ]
+  },
+  {
+    "slug": "dakshinkali-pharping",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Dakshinkali Temple",
+        "position": [27.60526, 85.26349],
+        "osm": "node/360060921"
+      },
+      {
+        "name": "Bajrayogini Temple",
+        "position": [27.61371, 85.26166],
+        "osm": "node/11058567466"
+      },
+      {
+        "name": "Pharping",
+        "position": [27.61164, 85.26701],
+        "osm": "node/336935191"
+      }
+    ]
+  },
+  {
+    "slug": "sankhu-nagarkot",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Bajrayogini Temple",
+        "position": [27.74382, 85.46724],
+        "osm": "way/235411212"
+      },
+      {
+        "name": "Nagarkot",
+        "position": [27.71851, 85.51973],
+        "osm": "node/316984476"
+      }
+    ]
+  },
+  {
+    "slug": "chisapani-nagarkot",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Chisapani",
+        "position": [27.82555, 85.44839],
+        "osm": "node/1341029341"
+      },
+      {
+        "name": "Nagarkot",
+        "position": [27.71851, 85.51973],
+        "osm": "node/316984476"
+      }
+    ]
+  },
+  {
+    "slug": "phulchoki",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Godawari",
+        "position": [27.5977, 85.3737],
+        "osm": "node/2207770553"
+      },
+      {
+        "name": "Phulchoki",
+        "position": [27.57104, 85.40671],
+        "osm": "node/3490869705"
+      }
+    ]
+  },
+  {
+    "slug": "chobhar-khokana-bungamati",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Chobhar Gorge",
+        "position": [27.65921, 85.29383],
+        "osm": "node/14185069556"
+      },
+      {
+        "name": "Khokana",
+        "position": [27.63589, 85.29903],
+        "osm": "node/562963056"
+      },
+      {
+        "name": "Bungamati",
+        "position": [27.6286, 85.30367],
+        "osm": "node/3155824509"
+      }
+    ]
+  },
+  {
+    "slug": "godawari-bisankhunarayan",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Godawari",
+        "position": [27.5977, 85.3737],
+        "osm": "node/2207770553"
+      },
+      {
+        "name": "Bisankhunarayan",
+        "position": [27.60919, 85.38227],
+        "osm": "node/8293018306"
+      }
+    ]
+  },
+  {
+    "slug": "lele-tikabhairab",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Manakamana Temple",
+        "position": [27.57441, 85.3676],
+        "osm": "node/2865967519"
+      },
+      {
+        "name": "Lele",
+        "position": [27.57204, 85.33034],
+        "osm": "node/2865967518"
+      },
+      {
+        "name": "Tikabhairab",
+        "position": [27.57467, 85.31286],
+        "osm": "way/499445627"
+      }
+    ]
+  },
+  {
+    "slug": "chapagaon-lele",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Chapagaon",
+        "position": [27.59554, 85.32415],
+        "osm": "node/562962890"
+      },
+      {
+        "name": "Lele",
+        "position": [27.57204, 85.33034],
+        "osm": "node/2865967518"
+      }
+    ]
+  },
+  {
+    "slug": "phulchoki-panauti",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Phulchoki",
+        "position": [27.57104, 85.40671],
+        "osm": "node/3490869705"
+      },
+      {
+        "name": "Kushadevi Temple",
+        "position": [27.59155, 85.47375],
+        "osm": "node/2206582151"
+      },
+      {
+        "name": "Panauti",
+        "position": [27.58501, 85.51713],
+        "osm": "node/1420156237"
+      }
+    ]
+  },
+  {
+    "slug": "nagarkot-changunarayan",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Nagarkot",
+        "position": [27.71851, 85.51973],
+        "osm": "node/316984476"
+      },
+      {
+        "name": "Telkot",
+        "position": [27.71246, 85.47509],
+        "osm": "node/4324791837"
+      },
+      {
+        "name": "Changunarayan",
+        "position": [27.71627, 85.42928],
+        "osm": "node/6652889772"
+      }
+    ]
+  },
+  {
+    "slug": "changunarayan-bhaktapur",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Changunarayan",
+        "position": [27.71627, 85.42928],
+        "osm": "node/6652889772"
+      },
+      {
+        "name": "Bhaktapur",
+        "position": [27.67111, 85.42617],
+        "osm": "node/2035862217"
+      }
+    ]
+  },
+  {
+    "slug": "bhaktapur-nagarkot",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Bhaktapur",
+        "position": [27.67111, 85.42617],
+        "osm": "node/2035862217"
+      },
+      {
+        "name": "Kharipati",
+        "position": [27.70274, 85.47072],
+        "osm": "node/3504602589"
+      },
+      {
+        "name": "Nagarkot",
+        "position": [27.71851, 85.51973],
+        "osm": "node/316984476"
+      }
+    ]
+  },
+  {
+    "slug": "nagarkot-peak",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Nagarkot",
+        "position": [27.71851, 85.51973],
+        "osm": "node/316984476"
+      },
+      {
+        "name": "Nagarkot high point",
+        "position": [27.69205, 85.52],
+        "osm": "node/5554725036"
+      }
+    ]
+  },
+  {
+    "slug": "suryabinayak-ranikot",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Suryabinayak Temple",
+        "position": [27.65631, 85.42349],
+        "osm": "node/3039065476"
+      },
+      {
+        "name": "Gundu",
+        "position": [27.6407, 85.41478],
+        "osm": "node/2251951521"
+      },
+      {
+        "name": "Doleshwor Temple",
+        "position": [27.63892, 85.43848],
+        "osm": "node/6397585285"
+      },
+      {
+        "name": "Ranikot Gadhi",
+        "position": [27.6245, 85.4281],
+        "osm": "node/9526157460"
+      }
+    ]
+  },
+  {
+    "slug": "dhulikhel-namobuddha-panauti",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Dhulikhel",
+        "position": [27.61892, 85.55292],
+        "osm": "node/1833834697"
+      },
+      {
+        "name": "Kalidevi Temple",
+        "position": [27.59574, 85.57461],
+        "osm": "node/4537066899"
+      },
+      {
+        "name": "Namobuddha",
+        "position": [27.57324, 85.58257],
+        "osm": "node/553340076"
+      },
+      {
+        "name": "Panauti",
+        "position": [27.58501, 85.51713],
+        "osm": "node/1420156237"
+      }
+    ]
+  },
+  {
+    "slug": "panauti-balthali-namobuddha",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Panauti",
+        "position": [27.58501, 85.51713],
+        "osm": "node/1420156237"
+      },
+      {
+        "name": "Khopasi",
+        "position": [27.56475, 85.53354],
+        "osm": "node/1975212417"
+      },
+      {
+        "name": "Balthali",
+        "position": [27.55639, 85.54563],
+        "osm": "node/4996114691"
+      },
+      {
+        "name": "Ladkeshwor Temple",
+        "position": [27.5484, 85.5551],
+        "osm": "node/9524047004"
+      },
+      {
+        "name": "Namobuddha",
+        "position": [27.57324, 85.58257],
+        "osm": "node/553340076"
+      }
+    ]
+  },
+  {
+    "slug": "nagarkot-dhulikhel",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Nagarkot",
+        "position": [27.71851, 85.51973],
+        "osm": "node/316984476"
+      },
+      {
+        "name": "Ugrachandi Nala",
+        "position": [27.65493, 85.53373],
+        "osm": "node/5009324075"
+      },
+      {
+        "name": "Dhulikhel",
+        "position": [27.61892, 85.55292],
+        "osm": "node/1833834697"
+      }
+    ]
+  },
+  {
+    "slug": "sanga-panauti",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Kailashnath Mahadev",
+        "position": [27.64586, 85.47475],
+        "osm": "way/194899599"
+      },
+      {
+        "name": "Sanga",
+        "position": [27.64195, 85.47738],
+        "osm": "node/4513813689"
+      },
+      {
+        "name": "Ashapuri Temple",
+        "position": [27.61825, 85.46495],
+        "osm": "node/4581655490"
+      },
+      {
+        "name": "Panauti",
+        "position": [27.58501, 85.51713],
+        "osm": "node/1420156237"
+      }
+    ]
+  },
+  {
+    "slug": "dhulikhel-palanchok",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Dhulikhel",
+        "position": [27.61892, 85.55292],
+        "osm": "node/1833834697"
+      },
+      {
+        "name": "Palanchok Bhagawati Temple",
+        "position": [27.62892, 85.67407],
+        "osm": "way/241803819"
+      }
+    ]
+  },
+  {
+    "slug": "nuwakot-durbar",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Bidur",
+        "position": [27.89526, 85.14645],
+        "osm": "node/3499801960"
+      },
+      {
+        "name": "Nuwakot Durbar",
+        "position": [27.91471, 85.16493],
+        "osm": "way/277991688"
+      }
+    ]
+  },
+  {
+    "slug": "devighat-nuwakot",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Devighat",
+        "position": [27.86003, 85.11006],
+        "osm": "node/4156044161"
+      },
+      {
+        "name": "Nuwakot Durbar",
+        "position": [27.91471, 85.16493],
+        "osm": "way/277991688"
+      }
+    ]
+  },
+  {
+    "slug": "kakani-nuwakot",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Kakani",
+        "position": [27.81393, 85.26963],
+        "osm": "node/4424529690"
+      },
+      {
+        "name": "Ranipauwa",
+        "position": [27.83252, 85.23886],
+        "osm": "node/279339372"
+      },
+      {
+        "name": "Nuwakot Durbar",
+        "position": [27.91471, 85.16493],
+        "osm": "way/277991688"
+      }
+    ]
+  },
+  {
+    "slug": "samundratar-shikharbesi",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Samundratar",
+        "position": [27.9318, 85.38059],
+        "osm": "node/5053070225"
+      },
+      {
+        "name": "Dupcheshwor Mahadev",
+        "position": [27.9504, 85.39448],
+        "osm": "node/10934252176"
+      },
+      {
+        "name": "Shikharbesi",
+        "position": [27.97821, 85.3993],
+        "osm": "node/5053074351"
+      }
+    ]
+  },
+  {
+    "slug": "shikharbesi-ghyangphedi",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Shikharbesi",
+        "position": [27.97821, 85.3993],
+        "osm": "node/5053074351"
+      },
+      {
+        "name": "Ghyangphedi",
+        "position": [27.97761, 85.44131],
+        "osm": "node/3478093355"
+      }
+    ]
+  },
+  {
+    "slug": "helambu",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Sundarijal",
+        "position": [27.75801, 85.41919],
+        "osm": "node/1341029550"
+      },
+      {
+        "name": "Chisapani",
+        "position": [27.82555, 85.44839],
+        "osm": "node/1341029341"
+      },
+      {
+        "name": "Gul Bhanjyang",
+        "position": [27.90233, 85.47936],
+        "osm": "node/2322653065"
+      },
+      {
+        "name": "Kutumsang",
+        "position": [27.92915, 85.48561],
+        "osm": "node/2322653071"
+      },
+      {
+        "name": "Melamchigaon",
+        "position": [28.01828, 85.52351],
+        "osm": "node/3477631785"
+      },
+      {
+        "name": "Tarkeghyang",
+        "position": [27.99897, 85.55376],
+        "osm": "node/3499940892"
+      },
+      {
+        "name": "Sermathang",
+        "position": [27.94415, 85.59546],
+        "osm": "node/3478659304"
+      }
+    ]
+  },
+  {
+    "slug": "gosaikunda-helambu",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Gosaikunda",
+        "position": [28.08256, 85.41353],
+        "osm": "way/24719058"
+      },
+      {
+        "name": "Phedi",
+        "position": [28.0573, 85.45824],
+        "osm": "node/2322395808"
+      },
+      {
+        "name": "Melamchigaon",
+        "position": [28.01828, 85.52351],
+        "osm": "node/3477631785"
+      }
+    ]
+  },
+  {
+    "slug": "three-passes",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Namche Bazaar",
+        "position": [27.80417, 86.7098],
+        "osm": "node/274016404"
+      },
+      {
+        "name": "Thame",
+        "position": [27.83189, 86.65048],
+        "osm": "node/703971621"
+      },
+      {
+        "name": "Renjo La",
+        "position": [27.94737, 86.6585],
+        "osm": "node/703972266"
+      },
+      {
+        "name": "Gokyo",
+        "position": [27.95409, 86.69459],
+        "osm": "node/419103128"
+      },
+      {
+        "name": "Cho La",
+        "position": [27.96172, 86.75164],
+        "osm": "node/1679173453"
+      },
+      {
+        "name": "Lobuche",
+        "position": [27.94809, 86.8101],
+        "osm": "node/736957340"
+      },
+      {
+        "name": "Kongma La",
+        "position": [27.9297, 86.83622],
+        "osm": "node/1679173380"
+      },
+      {
+        "name": "Chukhung",
+        "position": [27.90467, 86.87137],
+        "osm": "node/704038463"
+      },
+      {
+        "name": "Dingboche",
+        "position": [27.89352, 86.83094],
+        "osm": "node/3221495327"
+      },
+      {
+        "name": "Namche Bazaar",
+        "position": [27.80417, 86.7098],
+        "osm": "node/274016404"
+      }
+    ]
+  },
+  {
+    "slug": "jiri-lukla",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Jiri",
+        "position": [27.63738, 86.23107],
+        "osm": "node/6339947315"
+      },
+      {
+        "name": "Shivalaya",
+        "position": [27.60911, 86.29534],
+        "osm": "node/1303891329"
+      },
+      {
+        "name": "Bhandar",
+        "position": [27.57081, 86.33901],
+        "osm": "node/3120483386"
+      },
+      {
+        "name": "Kinja",
+        "position": [27.58443, 86.40994],
+        "osm": "node/13574637021"
+      },
+      {
+        "name": "Sete",
+        "position": [27.57735, 86.44048],
+        "osm": "node/2252556026"
+      },
+      {
+        "name": "Junbesi",
+        "position": [27.5822, 86.54686],
+        "osm": "node/1931048203"
+      },
+      {
+        "name": "Nunthala",
+        "position": [27.58822, 86.64619],
+        "osm": "node/1930991964"
+      },
+      {
+        "name": "Kharikhola",
+        "position": [27.60345, 86.70452],
+        "osm": "node/1930991951"
+      },
+      {
+        "name": "Bupsa",
+        "position": [27.614, 86.71456],
+        "osm": "node/2252555888"
+      },
+      {
+        "name": "Lukla",
+        "position": [27.68897, 86.73067],
+        "osm": "node/303021945"
+      }
+    ]
+  },
+  {
+    "slug": "pikey-peak",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Jhapre",
+        "position": [27.44165, 86.47613],
+        "osm": "node/10566671110"
+      },
+      {
+        "name": "Pikey Peak",
+        "position": [27.53252, 86.4728],
+        "osm": "node/13577108625"
+      },
+      {
+        "name": "Junbesi",
+        "position": [27.5822, 86.54686],
+        "osm": "node/1931048203"
+      },
+      {
+        "name": "Phaplu",
+        "position": [27.5144, 86.58488],
+        "osm": "node/3188795442"
+      }
+    ]
+  },
+  {
+    "slug": "mera-peak-base",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Lukla",
+        "position": [27.68897, 86.73067],
+        "osm": "node/303021945"
+      },
+      {
+        "name": "Zatrwa La",
+        "position": [27.64747, 86.76832],
+        "osm": "node/4577443220"
+      },
+      {
+        "name": "Kothe",
+        "position": [27.66333, 86.81358],
+        "osm": "node/11254886432"
+      },
+      {
+        "name": "Thangnak",
+        "position": [27.73208, 86.83417],
+        "osm": "node/3203616639"
+      },
+      {
+        "name": "Khare",
+        "position": [27.74461, 86.87687],
+        "osm": "node/4577539452"
+      }
+    ]
+  },
+  {
+    "slug": "kalinchok",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Kuri",
+        "position": [27.74747, 86.03171],
+        "osm": "node/2662625467"
+      },
+      {
+        "name": "Kalinchok Bhagwati Temple",
+        "position": [27.75778, 86.03374],
+        "osm": "node/2662636091"
+      }
+    ]
+  },
+  {
+    "slug": "tilicho-lake",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Manang",
+        "position": [28.66611, 84.02312],
+        "osm": "node/293620183"
+      },
+      {
+        "name": "Khangsar",
+        "position": [28.66973, 83.97344],
+        "osm": "node/854367552"
+      },
+      {
+        "name": "Shree Kharka",
+        "position": [28.68067, 83.94519],
+        "osm": "node/12898716608"
+      },
+      {
+        "name": "Tilicho Base Camp",
+        "position": [28.68018, 83.90692],
+        "osm": "node/1345288199"
+      },
+      {
+        "name": "Tilicho Lake Viewpoint",
+        "position": [28.68519, 83.86447],
+        "osm": "node/5169240535"
+      }
+    ]
+  },
+  {
+    "slug": "ice-lake",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Manang",
+        "position": [28.66611, 84.02312],
+        "osm": "node/293620183"
+      },
+      {
+        "name": "Ice Lake",
+        "position": [28.67857, 84.05956],
+        "osm": "node/1738602067"
+      }
+    ]
+  },
+  {
+    "slug": "nar-phu",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Koto",
+        "position": [28.55223, 84.25928],
+        "osm": "node/12725699616"
+      },
+      {
+        "name": "Meta",
+        "position": [28.65543, 84.2373],
+        "osm": "node/1332448699"
+      },
+      {
+        "name": "Naar",
+        "position": [28.68108, 84.19863],
+        "osm": "node/1332461383"
+      },
+      {
+        "name": "Kang La",
+        "position": [28.68836, 84.12414],
+        "osm": "node/1332461412"
+      },
+      {
+        "name": "Ngawal",
+        "position": [28.64902, 84.10125],
+        "osm": "node/13306506027"
+      }
+    ]
+  },
+  {
+    "slug": "kapuche-lake",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Sikles",
+        "position": [28.35796, 84.10499],
+        "osm": "node/4817959277"
+      },
+      {
+        "name": "Kapuche Glacier Lake",
+        "position": [28.4469, 84.1166],
+        "osm": "way/298442238"
+      }
+    ]
+  },
+  {
+    "slug": "khopra-danda",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Ghorepani",
+        "position": [28.40249, 83.69993],
+        "osm": "node/293843716"
+      },
+      {
+        "name": "Swanta",
+        "position": [28.43521, 83.69098],
+        "osm": "node/6145895481"
+      },
+      {
+        "name": "Khopra Danda",
+        "position": [28.47211, 83.70863],
+        "osm": "node/4855960324"
+      }
+    ]
+  },
+  {
+    "slug": "dhampus-ghandruk",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Dhampus",
+        "position": [28.3003, 83.85868],
+        "osm": "node/988616263"
+      },
+      {
+        "name": "Australian Camp",
+        "position": [28.30446, 83.82829],
+        "osm": "node/1366597402"
+      },
+      {
+        "name": "Landruk",
+        "position": [28.37127, 83.82582],
+        "osm": "node/987557830"
+      },
+      {
+        "name": "Ghandruk",
+        "position": [28.37686, 83.80779],
+        "osm": "node/388572114"
+      }
+    ]
+  },
+  {
+    "slug": "upper-mustang",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Kagbeni",
+        "position": [28.83776, 83.78431],
+        "osm": "node/293620501"
+      },
+      {
+        "name": "Chele",
+        "position": [28.93106, 83.827],
+        "osm": "node/973524157"
+      },
+      {
+        "name": "Samar",
+        "position": [28.96177, 83.80146],
+        "osm": "node/5669666194"
+      },
+      {
+        "name": "Ghami",
+        "position": [29.06308, 83.87301],
+        "osm": "node/5669703905"
+      },
+      {
+        "name": "Charang",
+        "position": [29.09261, 83.93227],
+        "osm": "node/973483427"
+      },
+      {
+        "name": "Lo Manthang",
+        "position": [29.18284, 83.9563],
+        "osm": "node/973481984"
+      }
+    ]
+  },
+  {
+    "slug": "tsum-valley",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Philim",
+        "position": [28.39332, 84.89662],
+        "osm": "node/1046601963"
+      },
+      {
+        "name": "Chumling",
+        "position": [28.47398, 84.96269],
+        "osm": "node/3220050034"
+      },
+      {
+        "name": "Chhokangparo",
+        "position": [28.58382, 85.11619],
+        "osm": "node/8378384476"
+      },
+      {
+        "name": "Nile",
+        "position": [28.54369, 85.10553],
+        "osm": "node/4843545295"
+      }
+    ]
+  },
+  {
+    "slug": "ruby-valley",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Somdang",
+        "position": [28.18997, 85.19948],
+        "osm": "node/267564995"
+      },
+      {
+        "name": "Pangsang Pass",
+        "position": [28.16279, 85.17159],
+        "osm": "node/3691038658"
+      },
+      {
+        "name": "Tipling",
+        "position": [28.18022, 85.10659],
+        "osm": "node/3493678204"
+      },
+      {
+        "name": "Borang",
+        "position": [28.15906, 85.05483],
+        "osm": "node/267684825"
+      }
+    ]
+  },
+  {
+    "slug": "kanchenjunga-north",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Chirwa",
+        "position": [27.4876, 87.74044],
+        "osm": "node/606970178"
+      },
+      {
+        "name": "Amjilosa",
+        "position": [27.56731, 87.85765],
+        "osm": "node/604476003"
+      },
+      {
+        "name": "Gyabla",
+        "position": [27.61403, 87.87343],
+        "osm": "node/12287363632"
+      },
+      {
+        "name": "Ghunsa",
+        "position": [27.66081, 87.93643],
+        "osm": "node/601037640"
+      },
+      {
+        "name": "Lhonak",
+        "position": [27.79007, 88.03561],
+        "osm": "node/601444472"
+      },
+      {
+        "name": "Pangpema",
+        "position": [27.78784, 88.11009],
+        "osm": "node/602755973"
+      }
+    ]
+  },
+  {
+    "slug": "kanchenjunga-south",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Yamphudin",
+        "position": [27.45131, 87.90851],
+        "osm": "node/585342178"
+      },
+      {
+        "name": "Tseram",
+        "position": [27.56917, 87.97733],
+        "osm": "node/590805433"
+      },
+      {
+        "name": "Ramche",
+        "position": [27.59407, 88.03138],
+        "osm": "node/595415103"
+      }
+    ]
+  },
+  {
+    "slug": "makalu-base-camp",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Num",
+        "position": [27.55696, 87.28446],
+        "osm": "node/5205981273"
+      },
+      {
+        "name": "Seduwa",
+        "position": [27.58768, 87.26957],
+        "osm": "node/4921178657"
+      },
+      {
+        "name": "Tashigaon",
+        "position": [27.62649, 87.23238],
+        "osm": "node/5206114232"
+      },
+      {
+        "name": "Khongma Danda",
+        "position": [27.65636, 87.20792],
+        "osm": "node/5215023219"
+      },
+      {
+        "name": "Yangle Kharka",
+        "position": [27.75821, 87.16749],
+        "osm": "node/5215045241"
+      },
+      {
+        "name": "Langmale Kharka",
+        "position": [27.79725, 87.12654],
+        "osm": "node/5215049562"
+      },
+      {
+        "name": "Makalu Base Camp",
+        "position": [27.83534, 87.07607],
+        "osm": "node/2679535324"
+      }
+    ]
+  },
+  {
+    "slug": "phoksundo-lake",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Juphal",
+        "position": [28.97972, 82.82014],
+        "osm": "node/2494031595"
+      },
+      {
+        "name": "Dunai",
+        "position": [28.95429, 82.89422],
+        "osm": "node/3050641824"
+      },
+      {
+        "name": "Chhepka",
+        "position": [29.05675, 82.89706],
+        "osm": "node/5251205220"
+      },
+      {
+        "name": "Ringmo",
+        "position": [29.17028, 82.93649],
+        "osm": "node/2495491307"
+      }
+    ]
+  },
+  {
+    "slug": "lower-dolpo",
+    "alpine": true,
+    "stops": [
+      {
+        "name": "Dunai",
+        "position": [28.95429, 82.89422],
+        "osm": "node/3050641824"
+      },
+      {
+        "name": "Dho Tarap",
+        "position": [29.12847, 83.18673],
+        "osm": "node/2494372092"
+      },
+      {
+        "name": "Numa La",
+        "position": [29.17566, 83.09948],
+        "osm": "node/3928797976"
+      },
+      {
+        "name": "Bagala Phedi",
+        "position": [29.14353, 83.00283],
+        "osm": "node/7221325119"
+      },
+      {
+        "name": "Ringmo",
+        "position": [29.17028, 82.93649],
+        "osm": "node/2495491307"
+      }
+    ]
+  },
+  {
+    "slug": "rara-murma",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Gamgadhi",
+        "position": [29.54803, 82.1544],
+        "osm": "node/3385731493"
+      },
+      {
+        "name": "Murma",
+        "position": [29.52896, 82.04548],
+        "osm": "node/7153128253"
+      },
+      {
+        "name": "Murma Top",
+        "position": [29.53622, 82.03966],
+        "osm": "node/8597712317"
+      }
+    ]
+  },
+  {
+    "slug": "khaptad",
+    "alpine": false,
+    "stops": [
+      {
+        "name": "Jhigrana",
+        "position": [29.341, 81.04529],
+        "osm": "node/4739424875"
+      },
+      {
+        "name": "Khaptad Daha",
+        "position": [29.38674, 81.1689],
+        "osm": "way/483906349"
+      }
+    ]
+  }
+]

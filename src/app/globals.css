@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Brand palette. Semantic tokens below reference these; components never do. */
+:root {
+  --brand-forest: #174c3c;
+  --brand-mountain: #256b50;
+  --brand-cream: #f7f5ef;
+  --brand-snow: #ffffff;
+  --brand-charcoal: #202a26;
+  --brand-stone: #78817b;
+  --brand-sky: #8cb8d8;
+  --brand-ember: #e89a55;
+
+  color-scheme: light;
+  --background: var(--brand-cream);
+  --foreground: var(--brand-charcoal);
+  --card: var(--brand-snow);
+  --card-foreground: var(--brand-charcoal);
+  --popover: var(--brand-snow);
+  --popover-foreground: var(--brand-charcoal);
+  --primary: var(--brand-forest);
+  --primary-foreground: var(--brand-cream);
+  --secondary: #e8e8dc;
+  --secondary-foreground: var(--brand-forest);
+  --muted: #eeebe1;
+  /* Stone darkened so body-size text clears 4.5:1 on cream. */
+  --muted-foreground: #59625c;
+  --accent: #e3ebe2;
+  --accent-foreground: var(--brand-forest);
+  --destructive: #a63a2b;
+  --border: #dbd7ca;
+  --input: #c3c1b4;
+  --ring: var(--brand-mountain);
+  --highlight: var(--brand-ember);
+  --highlight-foreground: var(--brand-charcoal);
+  --map-land: #c9d6c5;
+  --map-land-active: #a9c2ab;
+  --map-border: var(--brand-cream);
+  --map-pin: var(--brand-forest);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101a16;
+  --foreground: #ecebe2;
+  --card: #17241f;
+  --card-foreground: #ecebe2;
+  --popover: #1a2823;
+  --popover-foreground: #ecebe2;
+  --primary: #9accb0;
+  --primary-foreground: #0f2219;
+  --secondary: #22332c;
+  --secondary-foreground: #d6e6db;
+  --muted: #1a2822;
+  --muted-foreground: #a3afa7;
+  --accent: #22372e;
+  --accent-foreground: #d6e6db;
+  --destructive: #e28a7a;
+  --border: #2b3b34;
+  --input: #46584f;
+  --ring: #9accb0;
+  --map-land: #284539;
+  --map-land-active: #35604d;
+  --map-border: #101a16;
+  --map-pin: #d6e6db;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-eczar), ui-serif, Georgia, serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-forest: var(--brand-forest);
+  --color-cream: var(--brand-cream);
+  --color-map-land: var(--map-land);
+  --color-map-land-active: var(--map-land-active);
+  --color-map-border: var(--map-border);
+  --color-map-pin: var(--map-pin);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-color: var(--input) transparent;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    caret-color: var(--ring);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::selection {
+    background: var(--highlight);
+    color: var(--highlight-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .maplibregl-popup-content {
+    @apply rounded-none! bg-transparent! p-0! shadow-none!;
+  }
+  .maplibregl-popup-tip {
+    @apply hidden!;
+  }
+  .maplibregl-ctrl-attrib {
+    @apply rounded-md! border! border-border! bg-background! text-muted-foreground! shadow-sm!;
+  }
+  .maplibregl-ctrl-attrib a {
+    @apply text-muted-foreground!;
+  }
+  .maplibregl-ctrl-attrib a:hover {
+    @apply text-foreground!;
+  }
+  .maplibregl-ctrl-attrib-button {
+    @apply bg-transparent! dark:invert;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* The one authored motion moment: columns climb out of the plains in order. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ascent-column {
+      animation: ascend linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes ascend {
+  from {
+    clip-path: inset(var(--ascent-start, 70%) 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

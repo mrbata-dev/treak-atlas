@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TrekAtlas
 
-## Getting Started
+Explore Nepal. Plan Your Journey. Discover Beyond.
 
-First, run the development server:
+A Nepal travel discovery and trekking platform built as one Next.js app.
+Progress and known limitations are in [TASKS.md](./TASKS.md).
+
+## Setup
+
+Needs Node.js 22 or later and pnpm 11.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command               | What it does                                 |
+| --------------------- | -------------------------------------------- |
+| `pnpm dev`            | Development server                           |
+| `pnpm build`          | Production build                             |
+| `pnpm typecheck`      | Generate route types, then run TypeScript    |
+| `pnpm lint`           | ESLint                                       |
+| `pnpm test`           | Unit tests                                   |
+| `pnpm format`         | Prettier                                     |
+| `pnpm data:provinces` | Rebuild province outlines from geoBoundaries |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Variables are validated in `src/config/env.ts`, and `.env.example` lists all of
+them. `NEXT_PUBLIC_SITE_URL` must be set in production, or canonical URLs and
+the sitemap will point at localhost.
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/app         routes, metadata, sitemap
+src/components  ui (shadcn), layout, and one folder per feature
+src/services    all data access and business rules
+src/content     sourced data, later the database seed
+src/lib         pure helpers: search, map projection, validation
+src/types       Zod schemas and the types inferred from them
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Pages call services and never import destination data directly. Phase 2 swaps
+  the content module for Prisma behind the same function signatures.
+- Cache Components is on, so request-time reads (`searchParams`, `params`) sit
+  inside `<Suspense>`.
+- The home page map is a light SVG. MapLibre loads only on `/explore`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Directions
 
-## Deploy on Vercel
+`/explore` gives driving, walking and cycling directions. The browser calls only
+our own `/api/directions` and `/api/places`, which validate, cache and rate limit
+requests before passing them to Valhalla (routes) and Photon (place search).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Before launch, point `ROUTING_API_URL` and `PLACES_API_URL` at servers you host
+or pay for.** The defaults are public demo servers meant for development and light
+use. The rate limiter counts per server instance, so use a shared store at scale.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Routes that leave Nepal are rejected, and a gap between the end of a route and the
+requested place is reported and drawn dotted. Map tiles come from OpenFreeMap, and
+map data is from OpenStreetMap contributors.
+
+## Hiking routes
+
+`/explore?hike=all` lists the hikes. Text is in `src/content/hikes.ts` and stops,
+each an OpenStreetMap place, are in `src/content/hike-stops.json`. After changing a
+stop, rebuild its trail and commit the result:
+
+```bash
+node scripts/build-hikes.mjs            # hikes that have no trail yet
+node scripts/build-hikes.mjs --all      # every hike
+node scripts/build-hikes.mjs gosaikunda # one hike
+```
+
+The script routes between stops along mapped paths and fails if a section makes a
+long detour or misses a stop. Heights come from a terrain model; impossible jumps
+are smoothed, so climb totals are estimates.
+
+Districts and the places beside each trail come from an OpenStreetMap extract.
+Rebuild them after adding a hike; the steps are at the top of
+`scripts/build-hike-places.py`.
+
+## Data and licences
+
+Coordinates and elevations cite Wikidata and Wikipedia. Province boundaries are
+from the Survey Department of Nepal via geoBoundaries (CC BY 3.0 IGO).
+Photographs are from Wikimedia Commons, credited in `src/content/photos.ts` and
+at `/sources`. Keep the credit when you change a photo.

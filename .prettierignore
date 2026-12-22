@@ -1,0 +1,7 @@
+node_modules
+.next
+pnpm-lock.yaml
+AGENTS.md
+src/content/generated
+next-env.d.ts
+.serena
